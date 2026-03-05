@@ -1,0 +1,1 @@
+idf_component_register(SRCS "csi_logic.c" INCLUDE_DIRS "include")

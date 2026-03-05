@@ -1,0 +1,7 @@
+esp-idf/
+build/
+logs/
+.secrets/
+*.bin
+*.elf
+*.log

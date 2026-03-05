@@ -1,0 +1,49 @@
+menu "CSI robot firmware configuration"
+
+config CSI_CHANNEL
+    int "CSI channel"
+    default 6
+    range 1 13
+    help
+      The Wi-Fi channel used for CSI capture. Adjust this if the sensing scenario is tied
+      to a different frequency.
+
+config CSI_BASELINE_FRAMES
+    int "Baseline calibration frames"
+    default 80
+    range 10 500
+    help
+      The number of CSI frames collected to establish the reference amplitude before
+      heuristics run.
+
+config CSI_ALERT_THRESHOLD_PERMILLE
+    int "Proximity alert threshold (permille)"
+    default 150
+    range 10 1000
+    help
+      Threshold used for logging proximity alerts. Value is expressed in permille, so
+      150 corresponds to a 15%% deviation from the baseline.
+
+config CSI_CONTROL_COOLDOWN_MS
+    int "Control loop cooldown (ms)"
+    default 250
+    range 50 1000
+    help
+      Minimum time between consecutive control loop decisions to avoid command spam.
+
+config CSI_ENABLE_FRAME_LOGGING
+    bool "Enable CSI frame logging"
+    default y
+    help
+      Print CSI frame summaries to the serial console so host scripts can capture
+      them for offline analysis.
+
+config CSI_LOG_RATE_HZ
+    int "CSI logging rate (Hz)"
+    range 1 20
+    default 5
+    depends on CSI_ENABLE_FRAME_LOGGING
+    help
+      When frame logging is enabled, rate limits how often each frame is printed.
+
+endmenu
